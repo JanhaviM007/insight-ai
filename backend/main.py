@@ -2,6 +2,7 @@ from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
 import io
+from profiler import generate_insights
 
 app = FastAPI(title="InsightAI API")
 
@@ -83,7 +84,7 @@ async def upload_dataset(file: UploadFile = File(...)):
             .round(2)
             .to_dict()
         )
-
+        insights = generate_insights(df)
         return {
         "filename": file.filename,
         "rows": len(df),
@@ -94,5 +95,6 @@ async def upload_dataset(file: UploadFile = File(...)):
         "duplicate_rate": round(duplicate_rate, 2),
         "quality_score": quality_score,
         "column_info": column_info,
-        "numerical_summary": numerical_summary
+        "numerical_summary": numerical_summary,
+        "insights": insights,
     }

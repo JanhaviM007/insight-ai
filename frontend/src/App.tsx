@@ -17,6 +17,7 @@ interface DatasetResult {
   completeness: number;
   duplicate_rate: number;
   quality_score: number;
+  insights: string[];
 }
 
 function App() {
@@ -162,6 +163,18 @@ function App() {
                 </tbody>
               </table>
             </section>
+            <section className="insights-section">
+            <h2>Key Insights</h2>
+
+            <div className="insights-list">
+              {result.insights.map((insight, index) => (
+                <div className="insight-card" key={index}>
+                  <span className="insight-number">{index + 1}</span>
+                  <p>{insight}</p>
+                </div>
+              ))}
+            </div>
+          </section>
           </>
         )}
       </main>
