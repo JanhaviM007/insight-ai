@@ -1,4 +1,13 @@
 import { useState } from "react";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
 
 interface ColumnInfo {
   name: string;
@@ -18,6 +27,7 @@ interface DatasetResult {
   duplicate_rate: number;
   quality_score: number;
   insights: string[];
+  categorical_summary: Record<string, Record<string, number>>;
 }
 
 function App() {
@@ -60,6 +70,14 @@ function App() {
       setLoading(false);
     }
   };
+  const genderData = result?.categorical_summary?.["Gender"]
+  ? Object.entries(result.categorical_summary["Gender"]).map(
+      ([name, value]) => ({
+        name,
+        value,
+      })
+    )
+  : [];
 
   return (
     <div className="app">
@@ -164,6 +182,23 @@ function App() {
               </table>
             </section>
             <section className="insights-section">
+              <section className="charts-section">
+              <h2>Visual Analytics</h2>
+
+              <div className="chart-card">
+                <h3>Gender Distribution</h3>
+
+                <ResponsiveContainer width="100%" height={300}>
+                  <BarChart data={genderData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="name" />
+                    <YAxis />
+                    <Tooltip />
+                    <Bar dataKey="value" />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </section>
             <h2>Key Insights</h2>
 
             <div className="insights-list">
